@@ -62,6 +62,7 @@ export class Alpha2ThermostatAccessory {
 
     this.thermostatService
       .getCharacteristic(Characteristic.TargetHeatingCoolingState)
+      .updateValue(this.computeTargetHeatingCoolingState(initialDevice))
       .setProps({ validValues: validTargetStates })
       .onGet(this.getTargetHeatingCoolingState.bind(this))
       .onSet(this.setTargetHeatingCoolingState.bind(this));
