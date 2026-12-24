@@ -108,7 +108,7 @@ export class Alpha2ThermostatAccessory {
       .setProps({
         minValue: this.minTemp,
         maxValue: this.maxTemp,
-        minStep: 0.2,
+        minStep: 0.1,
       });
   }
 
@@ -271,6 +271,24 @@ export class Alpha2ThermostatAccessory {
       return 20;
     }
     return 0;
+  }
+
+  public updateDisplayName(displayName: string): boolean {
+    if (this.accessory.displayName === displayName) {
+      return false;
+    }
+    this.accessory.displayName = displayName;
+    this.thermostatService.updateCharacteristic(
+      this.platform.Characteristic.Name,
+      displayName,
+    );
+    if (this.batteryService) {
+      this.batteryService.updateCharacteristic(
+        this.platform.Characteristic.Name,
+        `${displayName} Battery`,
+      );
+    }
+    return true;
   }
 
   public updateFromState(

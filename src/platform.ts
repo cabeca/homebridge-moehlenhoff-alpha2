@@ -129,6 +129,15 @@ export class MoehlenhoffAlpha2Platform implements DynamicPlatformPlugin {
 
             const existingHandler = this.handlers.get(uuid);
             if (existingHandler) {
+              if (existingHandler.updateDisplayName(displayName)) {
+                const cachedAccessory = this.cachedAccessories.get(uuid);
+                if (cachedAccessory) {
+                  this.log.info(
+                    `Renamed thermostat (${device.id} #${area.nr}) → ${displayName}`,
+                  );
+                  this.api.updatePlatformAccessories([cachedAccessory]);
+                }
+              }
               existingHandler.updateFromState(device, area, ioDevice);
               continue;
             }
