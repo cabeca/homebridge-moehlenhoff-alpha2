@@ -1,0 +1,86 @@
+{
+  "pluginAlias": "MoehlenhoffAlpha2",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Control Möhlenhoff Alpha 2 (EZR / OEM) underfloor heating controllers locally via their XML interface.",
+  "schema": {
+    "type": "object",
+    "required": ["name", "bases"],
+    "properties": {
+      "name": {
+        "title": "Platform Name",
+        "type": "string",
+        "default": "Möhlenhoff Alpha 2",
+        "required": true
+      },
+      "bases": {
+        "title": "Alpha 2 Base Stations",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["host"],
+          "properties": {
+            "host": {
+              "title": "Host / IP Address",
+              "type": "string",
+              "placeholder": "10.0.1.8",
+              "description": "Hostname or IP address of the Alpha 2 base station (e.g. 10.0.1.8 or ezr-downstairs.internal).",
+              "required": true
+            },
+            "namePrefix": {
+              "title": "Accessory Name Prefix (Optional)",
+              "type": "string",
+              "placeholder": "Downstairs ",
+              "description": "Optional prefix prepended to room names from this base station (useful if multiple floors share room names)."
+            },
+            "ignoreHeatAreas": {
+              "title": "Ignored Heat Area Numbers (Optional)",
+              "type": "array",
+              "description": "List of HEATAREA numbers (1-12) to exclude from HomeKit.",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              }
+            }
+          }
+        }
+      },
+      "pollInterval": {
+        "title": "Poll Interval (seconds)",
+        "type": "integer",
+        "default": 60,
+        "minimum": 10,
+        "maximum": 3600,
+        "description": "How often to poll each base station's /data/static.xml endpoint."
+      },
+      "requestTimeout": {
+        "title": "HTTP Request Timeout (seconds)",
+        "type": "integer",
+        "default": 10,
+        "minimum": 3,
+        "maximum": 60,
+        "description": "Timeout for HTTP requests to an Alpha 2 base station."
+      },
+      "ignoreInactiveAreas": {
+        "title": "Ignore Inactive / Unconfigured Rooms",
+        "type": "boolean",
+        "default": true,
+        "description": "Automatically skip unused heat areas (e.g. unlinked RBG placeholders with 0.0 °C and no active actuator)."
+      },
+      "enableCooling": {
+        "title": "Enable Cooling Mode Support",
+        "type": "boolean",
+        "default": false,
+        "description": "Expose Cool mode in HomeKit (only enable if your Alpha 2 base station has changeover/cooling configured)."
+      },
+      "exposeBattery": {
+        "title": "Expose Wireless Thermostat Battery Status",
+        "type": "boolean",
+        "default": true,
+        "description": "Attach a Battery service to each room thermostat that has a paired wireless room unit (IODEVICE)."
+      }
+    }
+  }
+}

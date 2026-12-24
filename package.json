@@ -1,0 +1,51 @@
+{
+  "name": "homebridge-moehlenhoff-alpha2",
+  "version": "1.0.0",
+  "description": "Homebridge dynamic platform plugin for Möhlenhoff Alpha 2 (EZR) underfloor heating controllers",
+  "license": "MIT",
+  "author": "cabeca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cabeca/homebridge-moehlenhoff-alpha2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cabeca/homebridge-moehlenhoff-alpha2/issues"
+  },
+  "homepage": "https://github.com/cabeca/homebridge-moehlenhoff-alpha2#readme",
+  "keywords": [
+    "homebridge-plugin",
+    "moehlenhoff",
+    "alpha2",
+    "ezr",
+    "thermostat",
+    "underfloor-heating",
+    "homekit"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "config.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build",
+    "watch": "tsc --watch",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "homebridge": "^2.0.0",
+    "typescript": "^5.7.0"
+  }
+}
