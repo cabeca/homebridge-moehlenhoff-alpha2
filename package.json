@@ -1,5 +1,6 @@
 {
   "name": "homebridge-moehlenhoff-alpha2",
+  "displayName": "Möhlenhoff Alpha 2",
   "version": "1.0.0",
   "description": "Homebridge dynamic platform plugin for Möhlenhoff Alpha 2 (EZR) underfloor heating controllers",
   "license": "MIT",
