@@ -21,6 +21,8 @@ interface BaseRuntime {
   client: Alpha2Client;
 }
 
+const STALE_REMOVAL_POLLS = 3;
+
 export class MoehlenhoffAlpha2Platform implements DynamicPlatformPlugin {
   public readonly Service: typeof Service;
   public readonly Characteristic: typeof Characteristic;
@@ -33,6 +35,7 @@ export class MoehlenhoffAlpha2Platform implements DynamicPlatformPlugin {
 
   private readonly cachedAccessories = new Map<string, PlatformAccessory<Alpha2AccessoryContext>>();
   private readonly handlers = new Map<string, Alpha2ThermostatAccessory>();
+  private readonly missingPollCounts = new Map<string, number>();
   private readonly bases: BaseRuntime[] = [];
   private pollTimer?: NodeJS.Timeout;
 
@@ -201,17 +204,31 @@ export class MoehlenhoffAlpha2Platform implements DynamicPlatformPlugin {
       }),
     );
 
-    // Only prune stale cached accessories when every configured base responded cleanly,
-    // so a temporary Wi-Fi hiccup never wipes rooms/automations in Apple Home.
+    // Only prune stale cached accessories when every configured base responded cleanly
+    // AND an accessory has been absent for several consecutive polls, so a temporary
+    // Wi-Fi hiccup or partial XML response never wipes rooms/automations in Apple Home.
     if (allSucceeded) {
       const toRemove: PlatformAccessory<Alpha2AccessoryContext>[] = [];
       for (const [uuid, accessory] of this.cachedAccessories.entries()) {
-        if (!activeUuids.has(uuid)) {
-          this.log.info(`Removing stale thermostat accessory: ${accessory.displayName}`);
-          toRemove.push(accessory);
-          this.cachedAccessories.delete(uuid);
-          this.handlers.delete(uuid);
+        if (activeUuids.has(uuid)) {
+          this.missingPollCounts.delete(uuid);
+          continue;
         }
+        const misses = (this.missingPollCounts.get(uuid) ?? 0) + 1;
+        if (misses < STALE_REMOVAL_POLLS) {
+          this.missingPollCounts.set(uuid, misses);
+          this.log.debug(
+            `Thermostat accessory ${accessory.displayName} missing from poll (${misses}/${STALE_REMOVAL_POLLS}); keeping cached`,
+          );
+          continue;
+        }
+        this.log.info(
+          `Removing stale thermostat accessory after ${misses} consecutive missing polls: ${accessory.displayName}`,
+        );
+        toRemove.push(accessory);
+        this.cachedAccessories.delete(uuid);
+        this.handlers.delete(uuid);
+        this.missingPollCounts.delete(uuid);
       }
       if (toRemove.length > 0) {
         this.api.unregisterPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, toRemove);
