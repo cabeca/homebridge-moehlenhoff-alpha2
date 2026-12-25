@@ -2,6 +2,8 @@
 
 A [Homebridge](https://homebridge.io/) dynamic platform plugin for **Möhlenhoff Alpha 2** (EZR and OEM variants such as Tetragonia, Rehau, Kermi, TECE, KAN-therm, Roth) underfloor heating controllers.
 
+> **Note:** This plugin is a port of the [Home Assistant `moehlenhoff_alpha2` integration](https://www.home-assistant.io/integrations/moehlenhoff_alpha2/) (and its underlying [`python-moehlenhoff-alpha2`](https://github.com/j-a-n/python-moehlenhoff-alpha2) library) to Homebridge, and was built completely with AI.
+
 Communicates 100% locally over each base station's built-in HTTP XML interface (`/data/static.xml` and `/data/changes.xml`) with per-controller request serialization so the controller's embedded web server is never overloaded.
 
 ## Features
