@@ -1,13 +1,13 @@
 {
   "name": "homebridge-moehlenhoff-alpha2",
   "displayName": "Möhlenhoff Alpha 2",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Homebridge dynamic platform plugin for Möhlenhoff Alpha 2 (EZR) underfloor heating controllers",
   "license": "MIT",
   "author": "cabeca",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cabeca/homebridge-moehlenhoff-alpha2.git"
+    "url": "git+https://github.com/cabeca/homebridge-moehlenhoff-alpha2.git"
   },
   "bugs": {
     "url": "https://github.com/cabeca/homebridge-moehlenhoff-alpha2/issues"
@@ -15,6 +15,7 @@
   "homepage": "https://github.com/cabeca/homebridge-moehlenhoff-alpha2#readme",
   "keywords": [
     "homebridge-plugin",
+    "supports-hap",
     "moehlenhoff",
     "alpha2",
     "ezr",

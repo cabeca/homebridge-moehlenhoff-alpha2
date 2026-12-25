@@ -10,8 +10,7 @@
       "name": {
         "title": "Platform Name",
         "type": "string",
-        "default": "Möhlenhoff Alpha 2",
-        "required": true
+        "default": "Möhlenhoff Alpha 2"
       },
       "bases": {
         "title": "Alpha 2 Base Stations",
@@ -25,8 +24,7 @@
               "title": "Host / IP Address",
               "type": "string",
               "placeholder": "10.0.1.8",
-              "description": "Hostname or IP address of the Alpha 2 base station (e.g. 10.0.1.8 or ezr-downstairs.internal).",
-              "required": true
+              "description": "Hostname or IP address of the Alpha 2 base station (e.g. 10.0.1.8 or ezr-downstairs.internal)."
             },
             "namePrefix": {
               "title": "Accessory Name Prefix (Optional)",
